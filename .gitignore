@@ -6,6 +6,7 @@ google_oauth_pending.json
 client_secret*.json
 client-secret*.json
 chief-of-staff-workspace-state.json
+second-brain.json
 config.yaml
 
 # Runtime state
@@ -28,3 +29,18 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local demo vault UI state and recoverable reset backups
+/demo/CoS_SecondBrain/.obsidian/
+/demo/.second-brain-backups/
+/demo/.second-brain-reset-*/
+
+# Active Desktop demo workspace UI settings and reset staging
+/CoS_Workspace/CoS_SecondBrain/.obsidian/
+/CoS_Workspace/.second-brain-reset-*/
+
+# Saved daily briefs produced by the scheduled job (per-machine artifacts)
+/CoS_Workspace/DailyBriefs/
+
+# Machine-generated Google Workspace mirror (workspace_mirror.py); rebuilt on every run
+CoS_Workspace/CoS_SecondBrain/workspace/

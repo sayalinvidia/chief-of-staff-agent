@@ -1,17 +1,39 @@
 # Merge these keys into the target profile's config.yaml.
 # Keep the user's model/provider configuration and other platform settings.
+# install.py also sets HERMES_TUI_TOOLSETS=skills,terminal,cronjob in the profile .env
+# because Desktop auto-discovery can otherwise add preview tools back.
 
 platform_toolsets:
   cli:
     - skills
     - terminal
+    - cronjob
+  # Scheduled workers execute the workflow, not manage other jobs.
+  cron:
+    - skills
+    - terminal
 
-# Optional: keep the visible skill catalog minimal for a dedicated profile.
-# Configure this interactively with `hermes skills config`; do not copy a
-# machine-specific disabled list into another profile.
+# install.py populates skills.disabled from the target machine's installed
+# catalog, keeping chief-of-staff, ingest, and google-workspace enabled. Do not copy that
+# generated machine-specific list into this portable example.
 skills:
-  creation_nudge_interval: 15
+  creation_nudge_interval: 0
 
 agent:
   # The workflow normally needs only terminal + skills.
+  disabled_toolsets:
+    - desktop_ui
   max_turns: 40
+
+# Keep demo sessions independent; disable automatic memory and skill learning.
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+  memory_char_limit: 0
+  user_char_limit: 0
+  nudge_interval: 0
+auxiliary:
+  background_review:
+    enabled: false
+curator:
+  enabled: false
